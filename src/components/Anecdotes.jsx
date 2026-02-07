@@ -1,6 +1,6 @@
 import { useDispatch, useSelector } from "react-redux"
 import Anecdote from "./Anecdote"
-import { castAVote, initializeAnecdotes } from "../reducers/anecdoteReducer"
+import { castVoteToAnecdote, initializeAnecdotes } from "../reducers/anecdoteReducer"
 import Notification from "./Notification"
 import { toggleNotification } from "../reducers/notificationReducer"
 import { useEffect } from "react"
@@ -15,7 +15,7 @@ export const Anecdotes = () => {
   const { anecdotes, filter, notification } = useSelector(state => state)
 
   const vote = id => {
-    dispatch(castAVote(id))
+    dispatch(castVoteToAnecdote(id))
     const votedAnecdote = anecdotes.find(anecdote => anecdote.id === id)
     dispatch(toggleNotification(`You voted ${votedAnecdote.content}`))
     setTimeout(() => {

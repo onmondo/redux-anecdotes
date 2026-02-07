@@ -1,6 +1,5 @@
 import { useDispatch } from "react-redux"
-import { createAnecdote } from "../reducers/anecdoteReducer"
-import anecdotesService from "../services/anecdotes"
+import { createNewAnecdote } from "../reducers/anecdoteReducer"
 
 const AnecdoteForm = () => {
   const dispatch = useDispatch()
@@ -10,8 +9,7 @@ const AnecdoteForm = () => {
     const newAnecdote = event.target.anecdote.value
     event.target.anecdote.value = ''
     // Exercise 6.15
-    const newlyCreatedAnecdote = await anecdotesService.createAnecdote(newAnecdote)
-    dispatch(createAnecdote(newlyCreatedAnecdote))
+    dispatch(createNewAnecdote(newAnecdote))
   }
   return (
     <>

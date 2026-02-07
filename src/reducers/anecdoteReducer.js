@@ -84,7 +84,7 @@ const anecdoteSlice = createSlice({
 })
 
 // Exercise 6.16: Separate setAnecdotes for initialization
-const { setAnecdotes } = anecdoteSlice.actions
+const { setAnecdotes, createAnecdote, castAVote } = anecdoteSlice.actions
 
 export const initializeAnecdotes = () => {
   return async (dispatch) => {
@@ -93,6 +93,19 @@ export const initializeAnecdotes = () => {
   }
 }
 
+export const createNewAnecdote = (content) => {
+  return async (dispatch) => {
+    const anecdote = await anecdotesService.createAnecdote(content)
+    dispatch(createAnecdote(anecdote))
+  }
+}
+
+export const castVoteToAnecdote = (id) => {
+  return async (dispatch) => {
+    await anecdotesService.voteAnecdote(id)
+    dispatch(castAVote(id))
+  }
+}
+
 // Exercise 6.11: Clone existing actions from the slice
-export const { castAVote, createAnecdote } = anecdoteSlice.actions
 export default anecdoteSlice.reducer

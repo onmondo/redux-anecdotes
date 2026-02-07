@@ -34,6 +34,11 @@
       "id": "79b4",
       "content": "During the construction of the Great Wall of China, it is said a woman named Meng Jiangnu wept so bitterly over her husband's death as a laborer that her tears brought down a section of the wall to reveal his bones.",
       "votes": 0
+    },
+    {
+      "id": "a677",
+      "content": "A few years ago, I spent almost an entire afternoon debugging what I thought was a complex production issue. I checked logs, rolled back changes, and even questioned my own logic. In the end, the problem turned out to be a single missing environment variable. It was a small mistake, but it reminded me how easy it is to overlook fundamentals—and how important it is to slow down, verify assumptions, and build systems that fail loudly instead of silently.",
+      "votes": 0
     }
   ]
 }

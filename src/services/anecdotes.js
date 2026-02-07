@@ -16,7 +16,7 @@ const createAnecdote = async (content) => {
   const response = await fetch(baseUrl, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ content, vote: 0 })
+    body: JSON.stringify({ content, votes: 0 })
   })
 
   if (!response.ok) {
@@ -26,4 +26,30 @@ const createAnecdote = async (content) => {
   return await response.json()
 }
 
-export default { getAll, createAnecdote }
+const getById = async (id) => {
+  const response = await fetch(`${baseUrl}/${id}`)
+
+  if (!response.ok) {
+    throw new Error(`Failed to fetch anecdote with an id of ${id}`)
+  }
+
+  return await response.json()
+}
+
+const voteAnecdote = async (id) => {
+  const anecdote = await getById(id);
+  const votes = anecdote.votes += 1
+  const response = await fetch(`${baseUrl}/${id}`, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ votes })
+  })
+
+  if (!response.ok) {
+    throw new Error(`Failed to update anecdote's votes with an ${id}`)
+  }
+
+  // return await response.json()
+}
+
+export default { getAll, createAnecdote, voteAnecdote }
