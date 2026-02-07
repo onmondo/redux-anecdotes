@@ -1,18 +1,15 @@
 import { useDispatch, useSelector } from "react-redux"
 import Anecdote from "./Anecdote"
-import { castAVote, setAnecdotes } from "../reducers/anecdoteReducer"
+import { castAVote, initializeAnecdotes } from "../reducers/anecdoteReducer"
 import Notification from "./Notification"
 import { toggleNotification } from "../reducers/notificationReducer"
 import { useEffect } from "react"
-import anecdotesService from "../services/anecdotes"
 
 export const Anecdotes = () => {
   const dispatch = useDispatch()
 
   useEffect(() => {
-    anecdotesService.getAll().then(response => {
-      dispatch(setAnecdotes(response))
-    })
+    dispatch(initializeAnecdotes())
   }, [dispatch])
 
   const { anecdotes, filter, notification } = useSelector(state => state)

@@ -1,4 +1,5 @@
 import { createSlice } from "@reduxjs/toolkit"
+import anecdotesService from "../services/anecdotes"
 
 // const anecdotesAtStart = [
 //   'If it hurts, do it more often',
@@ -82,6 +83,16 @@ const anecdoteSlice = createSlice({
   }
 })
 
+// Exercise 6.16: Separate setAnecdotes for initialization
+const { setAnecdotes } = anecdoteSlice.actions
+
+export const initializeAnecdotes = () => {
+  return async (dispatch) => {
+    const anecdotes = await anecdotesService.getAll()
+    dispatch(setAnecdotes(anecdotes))
+  }
+}
+
 // Exercise 6.11: Clone existing actions from the slice
-export const { castAVote, createAnecdote, setAnecdotes } = anecdoteSlice.actions
+export const { castAVote, createAnecdote } = anecdoteSlice.actions
 export default anecdoteSlice.reducer
